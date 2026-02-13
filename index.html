@@ -8,16 +8,21 @@
 body {
     margin: 0;
     font-family: 'Segoe UI', sans-serif;
-    background: linear-gradient(135deg,#ff758c,#ff7eb3);
-    color: white;
+    background: radial-gradient(circle at center, #1a0000 0%, #000000 70%);
+    color: #fff;
     text-align: center;
     overflow-x: hidden;
 }
 
+
 h1 {
     margin-top: 120px;
     font-size: 3em;
+    color: #fff;
+    text-shadow: 0 0 10px rgba(255, 80, 120, 0.8),
+                 0 0 20px rgba(255, 80, 120, 0.6);
 }
+
 
 #typedName {
     font-size: 1.2em;
@@ -40,9 +45,15 @@ button {
 }
 
 #yesBtn {
-    background: white;
-    color: #ff4d6d;
+    background: #ff2e63;
+    color: white;
     font-weight: bold;
+    box-shadow: 0 0 15px rgba(255,46,99,0.7);
+}
+
+#yesBtn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 25px rgba(255,46,99,1);
 }
 
 #yesBtn:hover {
@@ -50,16 +61,20 @@ button {
 }
 
 #noBtn {
-    background: #ff4d6d;
-    color: white;
-    position: absolute;
+    background: #222;
+    color: #aaa;
+    border: 1px solid #444;
 }
+
 
 #loveSection {
     display: none;
     padding: 40px;
     animation: fadeIn 2s ease-in-out;
+    color: #f5f5f5;
+    text-shadow: 0 0 8px rgba(255,255,255,0.3);
 }
+
 
 .gallery img {
     width: 250px;
@@ -79,6 +94,24 @@ button {
     from {opacity:0;}
     to {opacity:1;}
 }
+
+/* Falling Flowers */
+.falling {
+    position: fixed;
+    top: -50px;
+    font-size: 24px;
+    pointer-events: none;
+    animation: fall linear forwards;
+    z-index: 9999;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh);
+        opacity: 0.9;
+    }
+}
+
 </style>
 </head>
 
@@ -161,6 +194,36 @@ yesBtn.onclick = function () {
 
     music.play();
 };
+
+// Flower & Heart Rain 🌸❤️
+const emojis = ["🌸","🌹","💖","🌺","💘","🌷","❤️"];
+
+function createFallingEmoji() {
+    const emoji = document.createElement("div");
+    emoji.classList.add("falling");
+    emoji.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+
+    // Random position
+    emoji.style.left = Math.random() * 100 + "vw";
+
+    // Random speed
+    const duration = Math.random() * 3 + 4;
+    emoji.style.animationDuration = duration + "s";
+
+    // Random size
+    emoji.style.fontSize = Math.random() * 10 + 20 + "px";
+
+    document.body.appendChild(emoji);
+
+    // Remove after animation (keeps site fast)
+    setTimeout(() => {
+        emoji.remove();
+    }, duration * 1000);
+}
+
+// Keep creating them
+setInterval(createFallingEmoji, 300);
+
 </script>
 
 
